@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" font-family="'Helvetica Neue', Arial, sans-serif">
+
+  <!-- 背景 -->
+  <rect width="480" height="320" fill="#1a1a2e" rx="8"/>
+
+  <!-- ===== ボックス定義 ===== -->
+  <!-- Reward Box: エントリーライン(y=180)からリワードトップ(y=60) -->
+  <rect x="160" y="60" width="160" height="120" fill="#0d2b1a" stroke="#2e7d4f" stroke-width="1.5"/>
+
+  <!-- Risk Box: エントリーライン(y=180)からストップライン(y=260) -->
+  <rect x="160" y="180" width="160" height="80" fill="#2b0d0d" stroke="#7d2e2e" stroke-width="1.5"/>
+
+  <!-- ===== ライン ===== -->
+  <!-- エントリーライン -->
+  <line x1="80" y1="180" x2="400" y2="180" stroke="#4fc3f7" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- ストップライン -->
+  <line x1="80" y1="260" x2="400" y2="260" stroke="#ef9a9a" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- リワードトップライン（薄め） -->
+  <line x1="160" y1="60" x2="320" y2="60" stroke="#81c784" stroke-width="1" stroke-dasharray="4,4" opacity="0.6"/>
+
+  <!-- ===== ボックス内ラベル ===== -->
+  <!-- Reward Box ラベル -->
+  <text x="240" y="108" text-anchor="middle" fill="#81c784" font-size="14" font-weight="bold">Reward Box</text>
+  <text x="240" y="128" text-anchor="middle" fill="#a5d6a7" font-size="12">2R 分</text>
+  <text x="240" y="148" text-anchor="middle" fill="#66bb6a" font-size="11">RR比 × ストップ幅</text>
+
+  <!-- Risk Box ラベル -->
+  <text x="240" y="212" text-anchor="middle" fill="#ef9a9a" font-size="14" font-weight="bold">Risk Box</text>
+  <text x="240" y="232" text-anchor="middle" fill="#ffcdd2" font-size="12">1R 分</text>
+  <text x="240" y="249" text-anchor="middle" fill="#e57373" font-size="11">ストップ幅</text>
+
+  <!-- ===== 左側の価格ラベル ===== -->
+  <!-- エントリー価格 -->
+  <text x="72" y="176" text-anchor="end" fill="#4fc3f7" font-size="12">エントリー価格</text>
+  <polygon points="80,180 74,176 74,184" fill="#4fc3f7"/>
+
+  <!-- ストップ価格 -->
+  <text x="72" y="256" text-anchor="end" fill="#ef9a9a" font-size="12">ストップ価格</text>
+  <polygon points="80,260 74,256 74,264" fill="#ef9a9a"/>
+
+  <!-- ===== 右側の説明ラベル ===== -->
+  <!-- リワード区間 -->
+  <text x="332" y="108" fill="#81c784" font-size="12">← リワード区間</text>
+  <text x="332" y="124" fill="#a5d6a7" font-size="11">  （緑系）</text>
+
+  <!-- エントリーライン -->
+  <text x="332" y="178" fill="#4fc3f7" font-size="12">← エントリーライン</text>
+
+  <!-- リスク区間 -->
+  <text x="332" y="210" fill="#ef9a9a" font-size="12">← リスク区間</text>
+  <text x="332" y="226" fill="#ffcdd2" font-size="11">  （赤系）</text>
+
+  <!-- ストップライン -->
+  <text x="332" y="258" fill="#ef9a9a" font-size="12">← ストップライン</text>
+
+  <!-- ===== 縦方向の R 幅インジケーター ===== -->
+  <!-- 1R ブレース（Risk Box） -->
+  <line x1="148" y1="182" x2="148" y2="258" stroke="#888" stroke-width="1"/>
+  <line x1="144" y1="182" x2="152" y2="182" stroke="#888" stroke-width="1"/>
+  <line x1="144" y1="258" x2="152" y2="258" stroke="#888" stroke-width="1"/>
+  <text x="136" y="224" text-anchor="middle" fill="#aaa" font-size="11" transform="rotate(-90,136,224)">1R</text>
+
+  <!-- 2R ブレース（Reward Box） -->
+  <line x1="132" y1="62" x2="132" y2="178" stroke="#888" stroke-width="1"/>
+  <line x1="128" y1="62" x2="136" y2="62" stroke="#888" stroke-width="1"/>
+  <line x1="128" y1="178" x2="136" y2="178" stroke="#888" stroke-width="1"/>
+  <text x="120" y="122" text-anchor="middle" fill="#aaa" font-size="11" transform="rotate(-90,120,122)">2R</text>
+
+  <!-- ===== タイトル ===== -->
+  <text x="240" y="30" text-anchor="middle" fill="#e0e0e0" font-size="15" font-weight="bold">RR Box（リスクリワード可視化）</text>
+  <text x="240" y="296" text-anchor="middle" fill="#666" font-size="11">RR比 = 2.0 の例（Reward 2R / Risk 1R）</text>
+
+</svg>

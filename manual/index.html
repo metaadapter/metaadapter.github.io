@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetaAdapter 5 ユーザーマニュアル</title>
+  <style>
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'YuGothic',
+               'Noto Sans CJK JP', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #222;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  background: #fff;
+}
+
+h1 {
+  font-size: 24px;
+  border-bottom: 2px solid #2c5f9e;
+  padding-bottom: 8px;
+  color: #1a3a66;
+  margin-top: 48px;
+}
+h1:first-of-type { margin-top: 0; }
+
+h2 {
+  font-size: 18px;
+  border-bottom: 1px solid #b0c4de;
+  padding-bottom: 4px;
+  color: #2c5f9e;
+  margin-top: 36px;
+}
+
+h3 {
+  font-size: 15px;
+  color: #333;
+  margin-top: 24px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  font-size: 13px;
+}
+th {
+  background: #dce8f7;
+  color: #1a3a66;
+  padding: 7px 12px;
+  border: 1px solid #b0c4de;
+  text-align: left;
+}
+td {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #f5f8ff; }
+
+code {
+  font-family: 'Menlo', 'Consolas', 'Monaco', monospace;
+  background: #f0f4f8;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  color: #c7254e;
+}
+
+pre {
+  background: #f0f4f8;
+  padding: 14px 16px;
+  border-left: 3px solid #2c5f9e;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+pre code {
+  background: none;
+  padding: 0;
+  color: #333;
+}
+
+blockquote {
+  border-left: 3px solid #ccc;
+  margin: 12px 0;
+  padding: 6px 14px;
+  color: #555;
+  background: #fafafa;
+}
+
+/* 画像は本文の幅を超えない。幅を縮めたときは縦横比を保つ */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a { color: #2c5f9e; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 40px 0;
+}
+
+/* ページ内アンカー — スクロール位置を見出しより少し上に */
+a[id^="page-"] { display: block; height: 0; margin-top: -16px; }
+
+@page {
+  size: A4;
+  margin: 20mm 18mm;
+}
+
+@media print {
+  body { max-width: 100%; padding: 0; font-size: 11pt; }
+  a[href^="#"]::after { content: ""; }  /* 内部リンクのURL表示を抑制 */
+  h1, h2, h3, h4 { page-break-after: avoid; }  /* 見出しだけがページ末尾に残らないようにする */
+  pre, table, img { page-break-inside: avoid; }
+  hr { border-top: 1px solid #ccc; }
+}
+
+  </style>
+</head>
+<body>
+<p><a id="page-index"></a></p>
+<h1 id="MetaAdapter-5-ユーザーマニュアル">MetaAdapter 5 ユーザーマニュアル</h1>
+<p>MetaAdapter 5 は MetaTrader 5 (MT5) 向けの裁量トレード補助 EA (Expert Advisor) です。
+チャート上のボタン操作だけで、注文・リスク管理を直感的に行えます。</p>
+<h2 id="目次">目次</h2>
+<ol>
+<li><a href="#page-01_introduction">はじめに</a></li>
+<li><a href="#page-02_installation">インストールと初期設定</a></li>
+<li><a href="#page-03_ui_overview">画面構成と UI 説明</a></li>
+<li><a href="#page-04_order_modes">注文モードとトレード手順</a></li>
+<li><a href="#page-05_risk_management">リスク管理</a></li>
+<li><a href="#page-06_break_even">ブレークイーブン (BE) 機能</a></li>
+<li><a href="#page-07_alerts">アラート機能</a></li>
+<li><a href="#page-08_grid">グリッド表示</a></li>
+<li><a href="#page-09_parameters">パラメータ設定リファレンス</a></li>
+<li><a href="#page-10_faq">よくある質問 / トラブルシューティング</a></li>
+</ol>
+<h2 id="クイックスタート">クイックスタート</h2>
+<p>初めて使う場合は <strong>第2章 → 第3章 → 第4章</strong> の順に読み進めてください。</p>
+<table>
+<thead>
+<tr>
+<th>ステップ</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>第2章</strong> <a href="#page-02_installation">インストールと初期設定</a> でファイルを配置し、チャートに設置する（本番口座ではライセンスキーを入力する）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>第3章</strong> <a href="#page-03_ui_overview">画面構成と UI 説明</a> でボタンとラインの意味を確認する</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>第4章</strong> <a href="#page-04_order_modes">注文モードとトレード手順</a> で最初のトレードを実行する</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>第5章</strong> <a href="#page-05_risk_management">リスク管理</a> でロット計算と RR 比を設定する</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a id="page-01_introduction"></a></p>
+<h1 id="1.-はじめに">1. はじめに</h1>
+<h2 id="1.1-MetaAdapter-5-とは">1.1 MetaAdapter 5 とは</h2>
+<p>MetaAdapter 5 は <strong>MetaTrader 5 (MT5) 向けの裁量トレード補助 EA</strong> です。
+チャート上にボタンとラインを配置し、トレーダーが素早く・正確に注文操作できる環境を提供します。</p>
+<p>MetaAdapter 4（MT4 版）と同じ機能・同じ操作方法を MT5 で使えるようにしたものです。</p>
+<h3 id="1.1.1-主な特徴">1.1.1 主な特徴</h3>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3 つの注文モード</strong></td>
+<td>成行 / 指値・逆指値 / 固定 pips を状況に合わせて使い分け</td>
+</tr>
+<tr>
+<td><strong>マネーマネジメント</strong></td>
+<td>ストップ幅とリスク許容度からロット数を自動計算</td>
+</tr>
+<tr>
+<td><strong>RR Box 表示</strong></td>
+<td>リスク区間とリワード区間をチャート上に色分け表示</td>
+</tr>
+<tr>
+<td><strong>TP 自動設定</strong></td>
+<td>リスクリワード比に基づいてテイクプロフィットを自動設定</td>
+</tr>
+<tr>
+<td><strong>ブレークイーブン</strong></td>
+<td>ボタン 1 つでストップロスを建値付近に移動</td>
+</tr>
+<tr>
+<td><strong>アラート通知</strong></td>
+<td>ポップアップ / メール / プッシュ通知に対応した価格アラート</td>
+</tr>
+<tr>
+<td><strong>グリッド表示</strong></td>
+<td>指定 pips 間隔の水平グリッドをチャートに描画</td>
+</tr>
+<tr>
+<td><strong>情報表示</strong></td>
+<td>リスク金額・ロット数・スプレッド・残り時間をリアルタイム表示</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1.2-動作環境">1.2 動作環境</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>要件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>プラットフォーム</td>
+<td>MetaTrader 5</td>
+</tr>
+<tr>
+<td>ライセンス認証</td>
+<td>本番口座で使用する場合はライセンスキーが必要です。デモ口座ではライセンスキーは不要です。認証は EA の中で完結し、DLL とインターネット接続は使用しません</td>
+</tr>
+<tr>
+<td>インジケーター</td>
+<td>MT5 に標準で付属する ZigZag（<code>MQL5/Indicators/Examples/ZigZag</code>）を STOP ボタンのライン配置に使用します</td>
+</tr>
+<tr>
+<td>対応口座</td>
+<td>ヘッジ口座（両建てができる口座）で動作確認しています。ネッティング口座では動作確認していません</td>
+</tr>
+<tr>
+<td>対象銘柄</td>
+<td><strong>FX 通貨ペア専用</strong>です。FX 以外の銘柄では使用しないでください（下の注意を参照）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意: 本製品は FX 通貨ペア専用です。</strong> 貴金属・株価指数・暗号資産などの銘柄では動作確認をしておらず、ロット数が意図と異なる値になる、注文が拒否される、といったことが起こりえます。<strong>FX 以外の銘柄では使用しないでください。</strong></p>
+</blockquote>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-02_installation"></a></p>
+<h1 id="2.-インストールと初期設定">2. インストールと初期設定</h1>
+<h2 id="2.1-配布ファイル">2.1 配布ファイル</h2>
+<p>MetaAdapter 5 は以下の 1 ファイルが配布されます。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kis_MetaAdapter5_v100.ex5</code></td>
+<td>プログラム本体（100 の部分はバージョン番号で、版によって変わります）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>ソースコードは配布されません。</p>
+<p>MetaAdapter 4 で使用していたライセンス認証用 DLL（<code>bnlm.dll</code>）は、MetaAdapter 5 では使用しません。DLL の配置と「DLL の使用を許可する」の設定は不要です。</p>
+</blockquote>
+<h2 id="2.2-ファイルの配置">2.2 ファイルの配置</h2>
+<p>MT5 のデータフォルダは、メニューバーの <strong>ファイル → データフォルダを開く</strong> で確認できます。</p>
+<p><img alt="MT5 データフォルダを開く" src="./images/ss_02_data_folder.png" width="642" height="512" /></p>
+<ul>
+<li>開いたフォルダ配下にある <code>MQL5/Experts/</code> を開きます。</li>
+<li><code>kis_MetaAdapter5_v100.ex5</code> を <code>Experts</code> フォルダに格納します。</li>
+<li>MT5 を再起動するか、ナビゲータ ウィンドウ内で右クリック → <strong>更新</strong> を実行して、一覧に反映します。</li>
+</ul>
+<p><img alt="Experts フォルダ" src="./images/ss_02_experts.png" width="642" height="303" /></p>
+<h2 id="2.3-チャートへの設置">2.3 チャートへの設置</h2>
+<ol>
+<li>MT5 を起動し、<strong>ナビゲータ</strong> ウィンドウを開く（Ctrl+N）</li>
+<li><strong>エキスパートアドバイザ(EA)</strong> の一覧から <code>kis_MetaAdapter5_v100</code> を探す</li>
+<li>トレードしたい FX 通貨ペアのチャートへドラッグ＆ドロップ</li>
+<li>設定画面が開くので、<strong>共有</strong> タブの <strong>「アルゴリズム取引を許可」</strong> にチェックを入れる</li>
+<li><strong>インプット</strong> タブを開き、本番口座で使用する場合は <strong>ライセンスキー</strong> を入力して OK（デモ口座では空欄のままで構いません）</li>
+</ol>
+<blockquote>
+<p><strong>注意: 本製品は FX 通貨ペア専用です。</strong> FX 以外の銘柄（貴金属・株価指数・暗号資産など）のチャートでは使用しないでください（<a href="#1.2-動作環境">1.2 動作環境</a>）。</p>
+</blockquote>
+<p><img alt="ナビゲータ" src="./images/ss_02_navigator.png" width="640" height="303" /></p>
+<p><img alt="「共有」タブの「アルゴリズム取引を許可」" src="./images/ss_02_common_tab.png" width="712" height="348" /></p>
+<blockquote>
+<p><strong>「アルゴリズム取引を許可」</strong> のチェックは忘れやすい設定です。チェックがないと、ボタンパネルは表示されますが、注文は発注されません。</p>
+</blockquote>
+<p><img alt="パラメータ設定画面" src="./images/ss_02_param_dialog.png" width="731" height="368" /></p>
+<p>チャートの右上に「kis_MetaAdapter5_v100」の文字が表示され、その右にある帽子のアイコンが青色になっていれば設置完了です。</p>
+<p><img alt="チャート設置完了" src="./images/ss_02_chart_attached.png" width="322" height="256" /></p>
+<blockquote>
+<p>帽子のアイコンが灰色の場合は、注文を発注できない状態です。次の 2 つが両方とも有効になっているか確認してください。</p>
+<ul>
+<li>EA の設定画面（F7 キー）の <strong>共有</strong> タブにある <strong>「アルゴリズム取引を許可」</strong></li>
+<li>MT5 ツールバーの <strong>「アルゴリズム取引」</strong> ボタン</li>
+</ul>
+</blockquote>
+<h2 id="2.4-ライセンス認証">2.4 ライセンス認証</h2>
+<h3 id="2.4.1-ライセンスキーが必要な口座">2.4.1 ライセンスキーが必要な口座</h3>
+<table>
+<thead>
+<tr>
+<th>口座の種類</th>
+<th>ライセンスキー</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>デモ口座</td>
+<td>不要（<code>ライセンスキー</code> は空欄のままで起動します）</td>
+</tr>
+<tr>
+<td>本番口座</td>
+<td>必要（口座番号を登録したライセンスキーを入力します）</td>
+</tr>
+</tbody>
+</table>
+<p>ライセンスキーは MT5 の口座番号に対して発行されます。1 本のライセンスキーに登録できる口座番号は 2 つまでです。</p>
+<h3 id="2.4.2-ライセンスキーの入力">2.4.2 ライセンスキーの入力</h3>
+<p>パラメータ設定画面の <code>ライセンスキー</code> フィールドに、購入時に発行されたライセンスキー（32 文字の英数字を、4 文字ごとにハイフンで区切ったもの）を入力します。</p>
+<pre><code>XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX
+</code></pre>
+<ul>
+<li>大文字と小文字は区別しません</li>
+<li>ハイフンと空白は入力しても無視されます</li>
+<li>英字の <code>O</code> は数字の <code>0</code>、英字の <code>I</code> と <code>L</code> は数字の <code>1</code> として読み替えられます</li>
+<li>入力ミスを防ぐため、コピー＆ペーストでの入力を推奨します</li>
+</ul>
+<h3 id="2.4.3-認証フロー">2.4.3 認証フロー</h3>
+<p>EA 起動時に以下の手順で自動認証されます。認証は EA の中で完結し、インターネット接続と DLL は使用しません。</p>
+<ol>
+<li>ライセンスキーの形式（文字数・使用できる文字）を確認</li>
+<li>MT5 でログイン中の口座番号が、ライセンスキーに登録された口座番号と一致するか照合</li>
+<li>期限付きのライセンスキーの場合は、有効期限を確認（取引サーバーの時刻で判定します）</li>
+<li>認証成功 → 通常起動</li>
+</ol>
+<h3 id="2.4.4-認証に失敗した場合">2.4.4 認証に失敗した場合</h3>
+<p>認証に失敗すると EA は起動せず、チャートの左上にメッセージが表示されます。同じ内容が MT5 のツールボックス → <strong>エキスパート</strong> タブにも記録されます。</p>
+<table>
+<thead>
+<tr>
+<th>メッセージ</th>
+<th>原因と対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ライセンスキーを入力してください</td>
+<td>本番口座で <code>ライセンスキー</code> が空欄です。ライセンスキーを入力してください</td>
+</tr>
+<tr>
+<td>口座にログインしてからEAを適用してください</td>
+<td>MT5 が口座にログインしていません。ログインしてから EA を設置し直してください</td>
+</tr>
+<tr>
+<td>ライセンスキーの形式が違います</td>
+<td>文字数が 32 文字でないか、使用できない文字が含まれています。入力ミスがないか確認してください</td>
+</tr>
+<tr>
+<td>このバージョンでは使えないライセンスキーです</td>
+<td>ライセンスキーの形式が、お使いの MetaAdapter 5 のバージョンに対応していません</td>
+</tr>
+<tr>
+<td>ライセンスキーが無効か、口座 （口座番号） が登録されていません</td>
+<td>入力ミスがあるか、ログイン中の口座番号がライセンスキーに登録されていません。メッセージに表示された口座番号を確認してください</td>
+</tr>
+<tr>
+<td>ライセンスキーの使用期限が切れています（期限 （日付））</td>
+<td>ライセンスキーの有効期限が過ぎています</td>
+</tr>
+<tr>
+<td>ライセンス認証でエラーが発生しました</td>
+<td>MT5 を再起動して EA を設置し直してください</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2.4.5-口座を変更する場合">2.4.5 口座を変更する場合</h3>
+<p>登録した口座以外の本番口座で使用する場合は、その口座番号を登録したライセンスキーが必要です。購入時の案内に記載の連絡先へお問い合わせください。</p>
+<p>お問い合わせの際は、引き続き使用する口座番号と、新しく使用する口座番号をお知らせください。</p>
+<h2 id="2.5-初回起動と-UI-の表示">2.5 初回起動と UI の表示</h2>
+<p>EA をアタッチすると、ボタンパネルが表示された状態で起動します。チャート下部の角には、パネルの表示を切り替える小さな <strong>ON/OFF ボタン</strong>（矢印のボタン）が表示されます。</p>
+<ul>
+<li>ON/OFF ボタンをクリックするたびに、ボタンパネルと情報表示の表示/非表示が切り替わります</li>
+<li>非表示の間は、ON/OFF ボタンだけがチャートの端に残ります（チャートをすっきり見たいときに使用）</li>
+<li>ボタンパネルを右側に配置している場合、表示中は <code>&gt;</code>、非表示中は <code>&lt;</code> が表示されます（左側に配置している場合は逆になります）</li>
+</ul>
+<blockquote>
+<p>ライン（ストップライン等）は ON/OFF の状態に関わらず保持されます。</p>
+</blockquote>
+<p><img alt="ON/OFF ボタン ON" src="./images/ss_02_panel_on.png" width="645" height="439" /></p>
+<p><img alt="ON/OFF ボタン OFF" src="./images/ss_02_panel_off.png" width="645" height="439" /></p>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-03_ui_overview"></a></p>
+<h1 id="3.-画面構成と-UI-説明">3. 画面構成と UI 説明</h1>
+<h2 id="3.1-ボタンパネルのレイアウト">3.1 ボタンパネルのレイアウト</h2>
+<ul>
+<li>MetaAdapter 5 のボタンは、チャートの <strong>右端</strong>（デフォルト）または <strong>左端</strong> に縦並びで表示されます。</li>
+<li>配置位置は <code>注文ボタンの位置</code> パラメータで変更できます。</li>
+<li>ALERT・BE ボタンはチャート <strong>右上</strong>（または左上）に、MODE〜CLEAR ボタンは <strong>右下</strong>（または左下）に配置されます。</li>
+<li>固定 pips モード時は、ENTRY/ORDER の代わりに <strong>BUY</strong> / <strong>SELL</strong> ボタンと <strong>pips 入力ボックス</strong> が表示されます。</li>
+</ul>
+<p><img alt="指値/逆指値モード" src="./images/ss_03_buttons_pending.png" width="645" height="439" /></p>
+<p><img alt="成行モード" src="./images/ss_03_buttons_market.png" width="645" height="439" /></p>
+<p><img alt="固定pipsモード" src="./images/ss_03_buttons_fixed.png" width="645" height="439" /></p>
+<h2 id="3.2-ボタン一覧">3.2 ボタン一覧</h2>
+<h3 id="3.2.1-ON/OFF-ボタン">3.2.1 ON/OFF ボタン</h3>
+<table>
+<thead>
+<tr>
+<th>ボタン</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>&gt;</code></strong> / <strong><code>&lt;</code></strong>（矢印のボタン）</td>
+<td>ボタンパネルと情報表示の表示/非表示を切り替えます。ラインは非表示時も保持されます。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3.2.2-操作ボタン">3.2.2 操作ボタン</h3>
+<table>
+<thead>
+<tr>
+<th>ボタン</th>
+<th>色</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MODE</strong></td>
+<td>SteelBlue</td>
+<td>注文モードを循環切替します（指値 → 成行 → 固定 → 指値…）。ボタンには現在のモード（<code>指値MODE</code> / <code>成行MODE</code> / <code>固定MODE</code>）が表示されます</td>
+</tr>
+<tr>
+<td><strong>ALERT</strong></td>
+<td>Orange</td>
+<td>チャートにアラートラインを 1 本ずつ追加します（最大本数まで繰り返し追加可能）</td>
+</tr>
+<tr>
+<td><strong>BE</strong></td>
+<td>Teal</td>
+<td>ポジション保有中に SL をブレークイーブンポイントに移動します</td>
+</tr>
+<tr>
+<td><strong>STOP</strong></td>
+<td>Tomato</td>
+<td>ZigZag の直近ピーク位置にストップラインを配置します</td>
+</tr>
+<tr>
+<td><strong>ENTRY</strong></td>
+<td>RoyalBlue</td>
+<td>エントリーライン配置、または成行モードでの注文実行</td>
+</tr>
+<tr>
+<td><strong>ORDER</strong></td>
+<td>LimeGreen</td>
+<td>待機注文（指値/逆指値）を発注します（指値モード専用）</td>
+</tr>
+<tr>
+<td><strong>CLEAR</strong></td>
+<td>SlateGray</td>
+<td>EA が配置したライン・RR Box を削除し、待機注文をキャンセルします</td>
+</tr>
+<tr>
+<td><strong>BUY</strong></td>
+<td>DodgerBlue</td>
+<td>固定 pips モードで買い注文を発注します</td>
+</tr>
+<tr>
+<td><strong>SELL</strong></td>
+<td>HotPink</td>
+<td>固定 pips モードで売り注文を発注します</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3.3-チャート上のライン">3.3 チャート上のライン</h2>
+<p>EA が描画するラインは以下の種類があります。ドラッグで自由に移動できます。</p>
+<table>
+<thead>
+<tr>
+<th>ライン名</th>
+<th>色</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ストップライン</strong></td>
+<td>赤系</td>
+<td>ストップロスの基準価格。STOP ボタンで配置</td>
+</tr>
+<tr>
+<td><strong>エントリーライン</strong></td>
+<td>青系</td>
+<td>エントリー価格。ENTRY ボタンで配置（指値モード）</td>
+</tr>
+<tr>
+<td><strong>アラートライン</strong></td>
+<td>オレンジ系</td>
+<td>価格到達時に通知するアラートライン。ALERT ボタンで配置</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3.3.1-RR-Box（リスクリワード矩形）">3.3.1 RR Box（リスクリワード矩形）</h3>
+<p>指値モードで STOP ライン・ENTRY ラインが両方配置されると、RR Box が自動表示されます。</p>
+<table>
+<thead>
+<tr>
+<th>ゾーン</th>
+<th>色（ダークテーマ）</th>
+<th>色（ライトテーマ）</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Risk Box</strong></td>
+<td>極暗い赤</td>
+<td>薄い赤</td>
+<td>エントリー〜ストップ間（1R のリスク区間）</td>
+</tr>
+<tr>
+<td><strong>Reward Box</strong></td>
+<td>極暗い緑</td>
+<td>薄い青</td>
+<td>エントリー〜テイクプロフィット間（リワード区間）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>RR Box はチャートの背景色（ダーク/ライト）を自動検出して色を切り替えます。
+<code>リスクリワードエリア表示ON/OFF</code> パラメータで非表示にできます。</p>
+</blockquote>
+<p><img alt="RR Box ダークテーマ" src="./images/ss_03_rrbox_dark.png" width="645" height="439" /></p>
+<p><img alt="RR Box ライトテーマ" src="./images/ss_03_rrbox_light.png" width="645" height="439" /></p>
+<h2 id="3.4-情報表示ラベル">3.4 情報表示ラベル</h2>
+<p>チャートの左上エリアにリアルタイムで情報が表示されます。</p>
+<table>
+<thead>
+<tr>
+<th>表示内容</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>エントリー方向と価格</td>
+<td><code>Buy @1.09450</code></td>
+</tr>
+<tr>
+<td>ストップ価格と幅</td>
+<td><code>Stop = 1.09200 (25.0 pips)</code></td>
+</tr>
+<tr>
+<td>リスク金額と割合</td>
+<td><code>Risk = 3000.00 JPY (3.0 %)</code></td>
+</tr>
+<tr>
+<td>ロット数</td>
+<td><code>Lot = 0.12</code></td>
+</tr>
+<tr>
+<td>ポジション保有数（保有時のみ）</td>
+<td><code>[MetaAdapter5] 1 ポジション</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>成行モード・指値/逆指値モードでは、ストップライン（指値/逆指値モードではエントリーラインも）を配置すると表示されます。</li>
+<li>固定 pips モードでは、1 行目に買いと売りの両方の価格（<code>Buy @（Ask） / Sell @（Bid）</code>）、2 行目にストップ幅（<code>Stop = 30.0 pips</code>）が表示されます。</li>
+<li>リスク金額と割合は、計算されたロット数で発注した場合の値です。</li>
+</ul>
+<blockquote>
+<p>情報表示は、価格の更新（ティック）を受信したときに更新されます。市場が閉じている時間帯は表示が更新されません。</p>
+</blockquote>
+<h3 id="3.4.1-補助表示">3.4.1 補助表示</h3>
+<p>ボタンパネルの下にも以下の情報が表示されます。</p>
+<table>
+<thead>
+<tr>
+<th>表示</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>残り時間</strong></td>
+<td>現在の足が確定するまでの時間（1 時間足未満は <code>13m 29s</code>、1 時間足以上は <code>0h 13m 29s</code> の形式）</td>
+</tr>
+<tr>
+<td><strong>スプレッド</strong></td>
+<td>現在のスプレッド（pips 単位、<code>Sprd: 0.4</code> の形式）</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="情報表示ラベル" src="./images/ss_03_info_labels.png" width="250" height="78" /></p>
+<h2 id="3.5-ボタンの配色">3.5 ボタンの配色</h2>
+<p>各ボタンの色は固定です。変更はできません。</p>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-04_order_modes"></a></p>
+<h1 id="4.-注文モードとトレード手順">4. 注文モードとトレード手順</h1>
+<p>MetaAdapter 5 には 3 つの注文モードがあります。
+<strong>MODE</strong> ボタンをクリックするたびに、有効なモードを循環切替します。</p>
+<pre><code>指値/逆指値モード → 成行モード → 固定 pips モード → 指値/逆指値モード → ...
+</code></pre>
+<blockquote>
+<p>各モードは <code>指値MODE有効</code>、<code>成行MODE有効</code>、<code>固定MODE有効</code> パラメータで個別に有効/無効を設定できます。無効なモードはスキップされます。</p>
+<p>MODE ボタンでモードを切り替えると、配置済みのストップライン・エントリーライン・RR Box は削除されます。</p>
+</blockquote>
+<h2 id="4.1-指値/逆指値モード-（Pending-Mode）">4.1 指値/逆指値モード （Pending Mode）</h2>
+<p>エントリーラインとストップラインを両方配置してから待機注文を発注するモードです。
+現在価格から離れた価格でのエントリーに使用します。</p>
+<p><strong>表示ボタン:</strong> MODE / STOP / ENTRY / ORDER / CLEAR</p>
+<h3 id="4.1.1-操作手順">4.1.1 操作手順</h3>
+<pre><code>1. MODE ボタンで「指値/逆指値」モードを選択
+        ↓
+2. STOP ボタンをクリック
+    → ストップラインが配置される
+        ↓
+3. ENTRY ボタンをクリック
+    → 過去 2 本のローソク足の高値/安値を基準にエントリーラインが配置される
+    → 再クリックで高値/安値を切り替えられる
+        ↓
+4. 両方のラインをドラッグして位置を調整
+    → RR Box が更新される
+        ↓
+5. ORDER ボタンをクリック → 待機注文を発注
+</code></pre>
+<blockquote>
+<p>発注に成功すると、ストップライン・エントリーライン・RR Box はチャートから削除されます。</p>
+</blockquote>
+<h3 id="4.1.2-注文種別の自動判定">4.1.2 注文種別の自動判定</h3>
+<p>エントリーラインとストップラインの位置関係から、4 種類の注文タイプを自動選択します。</p>
+<table>
+<thead>
+<tr>
+<th>エントリーとストップの関係</th>
+<th>エントリーと現在価格の関係</th>
+<th>注文種別</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>エントリー &gt; ストップ（買い方向）</td>
+<td>エントリー &gt; Ask</td>
+<td><strong>BUY STOP</strong></td>
+</tr>
+<tr>
+<td>エントリー &gt; ストップ（買い方向）</td>
+<td>エントリー &lt; Ask</td>
+<td><strong>BUY LIMIT</strong></td>
+</tr>
+<tr>
+<td>エントリー &lt; ストップ（売り方向）</td>
+<td>エントリー &gt; Bid</td>
+<td><strong>SELL LIMIT</strong></td>
+</tr>
+<tr>
+<td>エントリー &lt; ストップ（売り方向）</td>
+<td>エントリー &lt; Bid</td>
+<td><strong>SELL STOP</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>エントリーラインとストップラインが同じ価格にある場合は、エラーメッセージが表示され、注文は発注されません。</p>
+</blockquote>
+<h3 id="4.1.3-RR-Box-について">4.1.3 RR Box について</h3>
+<p>このモードでは <code>リスクリワードエリア表示ON/OFF = true</code> の場合、リスク区間とリワード区間が矩形表示されます。
+詳細は <a href="#5.3-RR-Box（リスクリワード可視化）">5.3 RR Box</a> を参照してください。</p>
+<p><img alt="指値/逆指値モード RR Box" src="./images/ss_04_pending_rrbox.png" width="645" height="439" /></p>
+<h2 id="4.2-成行モード（Market-Mode）">4.2 成行モード（Market Mode）</h2>
+<p>ストップラインを基準にして、現在価格から即時エントリーするモードです。</p>
+<p><strong>表示ボタン:</strong> MODE / STOP / ENTRY / CLEAR</p>
+<h3 id="4.2.1-操作手順">4.2.1 操作手順</h3>
+<pre><code>1. MODE ボタンで「成行」モードを選択
+        ↓
+2. STOP ボタンをクリック
+    → ZigZag の直近ピーク（高値または安値）にストップラインが配置される
+    → 再クリックで 1 つ前のピークと切り替えられる
+        ↓
+3. ストップラインをドラッグして位置を微調整
+        ↓
+4. ENTRY ボタンをクリック → 注文実行
+</code></pre>
+<blockquote>
+<p>発注に成功すると、ストップラインはチャートから削除されます。</p>
+</blockquote>
+<h3 id="4.2.2-売買方向の自動判定">4.2.2 売買方向の自動判定</h3>
+<p>エントリー時点の価格とストップラインの位置関係で方向を自動判定します。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask &gt; ストップライン</td>
+<td><strong>BUY</strong>（買い）注文</td>
+</tr>
+<tr>
+<td>Bid &lt; ストップライン</td>
+<td><strong>SELL</strong>（売り）注文</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>ストップラインがスプレッド内（Bid &lt; ストップ &lt; Ask）に位置する場合は判定できないため、エラーメッセージが表示され、注文は発注されません。ストップラインをスプレッド範囲外に移動してください。</p>
+<p>TP（テイクプロフィット）は <code>リミット設定ON/OFF = true</code> の場合、ストップ幅 × <code>リミットの損益比</code> の距離に自動設定されます。</p>
+</blockquote>
+<p><img alt="成行モード ストップライン配置例" src="./images/ss_04_market_buy.png" width="645" height="439" /></p>
+<h2 id="4.3-固定-pips-モード（Fixed-Pips-Mode）">4.3 固定 pips モード（Fixed Pips Mode）</h2>
+<p>あらかじめ決めたストップ幅（pips）で即時エントリーするモードです。
+素早いエントリーが必要なときに便利です。</p>
+<p><strong>表示ボタン:</strong> MODE / BUY / SELL / pips 入力ボックス</p>
+<h3 id="4.3.1-操作手順">4.3.1 操作手順</h3>
+<pre><code>1. MODE ボタンで「固定 pips」モードを選択
+        ↓
+2. pips 入力ボックスにストップ幅を入力
+   （初期値は【固定MODE時のストップ幅初期値】パラメータで設定、デフォルト: 30 pips）
+        ↓
+3. BUY または SELL ボタンをクリック → 即時発注
+</code></pre>
+<blockquote>
+<p>pips 入力ボックスに 0 以下の値や数値以外を入力した場合は、エラーメッセージが表示され、初期値に戻ります。</p>
+</blockquote>
+<h3 id="4.3.2-ストップロスの計算">4.3.2 ストップロスの計算</h3>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>ストップロスの位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUY</td>
+<td>Ask - 入力 pips</td>
+</tr>
+<tr>
+<td>SELL</td>
+<td>Bid + 入力 pips</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>TP は成行モードと同様に <code>リミット設定ON/OFF = true</code> の場合に自動設定されます。</p>
+</blockquote>
+<p><img alt="固定 pips モード ボタンパネル" src="./images/ss_04_fixed_buttons.png" width="645" height="439" /></p>
+<h2 id="4.4-注文後の操作">4.4 注文後の操作</h2>
+<h3 id="4.4.1-CLEAR-ボタン">4.4.1 CLEAR ボタン</h3>
+<ul>
+<li>ストップライン・エントリーライン・RR Box・アラートラインを削除します</li>
+<li>待機注文が残っている場合は確認ダイアログが表示されます（「はい」でキャンセル）</li>
+</ul>
+<h3 id="4.4.2-ポジション保有中">4.4.2 ポジション保有中</h3>
+<ul>
+<li>情報表示エリアにポジション数が表示されます</li>
+<li><strong>BE</strong> ボタンでストップロスをブレークイーブンポイントに移動できます（<a href="#page-06_break_even">第 6 章</a>）</li>
+</ul>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-05_risk_management"></a></p>
+<h1 id="5.-リスク管理">5. リスク管理</h1>
+<p>MetaAdapter 5 はストップ幅に基づいてロット数を自動計算し、1 回のトレードで失うリスクを一定に保つマネーマネジメント機能を備えています。</p>
+<blockquote>
+<p><strong>注意: ロット数の計算は FX 通貨ペアを前提にしています。</strong> FX 以外の銘柄（貴金属・株価指数・暗号資産など）では、ロット数が意図と異なる値になることがあります。FX 以外の銘柄では使用しないでください（<a href="#1.2-動作環境">1.2 動作環境</a>）。</p>
+</blockquote>
+<h2 id="5.1-ロット自動計算（マネーマネジメント）">5.1 ロット自動計算（マネーマネジメント）</h2>
+<h3 id="5.1.1-MM-モードの選択">5.1.1 MM モードの選択</h3>
+<p><code>【ストップ幅からロット数を自動計算】</code> パラメータで 3 種類のロット計算方式を選択します。</p>
+<table>
+<thead>
+<tr>
+<th>モード</th>
+<th>説明</th>
+<th>推奨シーン</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>リスク割合ベースで計算</code></td>
+<td>口座残高の X% をリスクとして計算（デフォルト）</td>
+<td>口座残高に合わせた柔軟なロット管理</td>
+</tr>
+<tr>
+<td><code>金額ベースで計算</code></td>
+<td>固定金額をリスクとして計算</td>
+<td>毎回のリスク額を一定にしたい場合</td>
+</tr>
+<tr>
+<td><code>しない(固定ロット数)</code></td>
+<td>固定ロット数を使用（自動計算なし）</td>
+<td>特定のロット数でのみトレードする場合</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5.1.2-ロット数の計算式">5.1.2 ロット数の計算式</h3>
+<p><code>リスク割合ベースで計算</code> と <code>金額ベースで計算</code> の場合:</p>
+<pre><code>ロット数 = リスク金額 ÷ (ストップ幅[pips] × 1 lot あたり 1 pip の損益額)
+</code></pre>
+<ul>
+<li><code>リスク割合ベースで計算</code> の場合: リスク金額 = 口座残高 × <code>許容リスク割合(％)</code> / 100</li>
+<li><code>金額ベースで計算</code> の場合: リスク金額 = <code>許容リスク金額</code>（固定値）</li>
+</ul>
+<blockquote>
+<p>計算結果はシンボルのロットステップ単位に切り捨てられます。
+ストップ幅が 3 pips 未満の場合は、3 pips として計算します。
+計算結果がシンボルの最小ロットを下回る場合は最小ロット、最大ロットを上回る場合は最大ロットで発注します。最小ロットで発注する場合、実際のリスク金額は設定値より大きくなります。発注前に情報表示ラベルの <code>Risk</code> と <code>Lot</code> を確認してください。</p>
+</blockquote>
+<h3 id="5.1.3-設定例">5.1.3 設定例</h3>
+<p>口座残高 100,000 JPY、リスク 3%、ストップ幅 30 pips の場合:</p>
+<pre><code>リスク金額 = 100,000 × 3% = 3,000 JPY
+1 lot × 1 pip = 約 1,000 JPY（USDJPY の場合）
+ロット数 = 3,000 ÷ (30 × 1,000) = 0.1 lot
+</code></pre>
+<h3 id="5.1.4-関連パラメータ">5.1.4 関連パラメータ</h3>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ストップ幅からロット数を自動計算</code></td>
+<td><code>リスク割合ベースで計算</code></td>
+<td>MM モード選択</td>
+</tr>
+<tr>
+<td><code>許容リスク割合(％)</code></td>
+<td><code>3.0</code></td>
+<td>リスク割合（%）。<code>リスク割合ベースで計算</code> 使用時に有効</td>
+</tr>
+<tr>
+<td><code>許容リスク金額</code></td>
+<td><code>0.0</code></td>
+<td>固定リスク金額。<code>金額ベースで計算</code> 使用時に有効</td>
+</tr>
+<tr>
+<td><code>固定ロット数</code></td>
+<td><code>1.0</code></td>
+<td>固定ロット数。<code>しない(固定ロット数)</code> 使用時に有効</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="パラメータ設定画面の例" src="./images/ss_05_mm_params.png" width="721" height="357" /></p>
+<h2 id="5.2-TP-自動設定（リスクリワード比）">5.2 TP 自動設定（リスクリワード比）</h2>
+<p><code>リミット設定ON/OFF = true</code> の場合、注文発注時にテイクプロフィット（TP）が自動設定されます。</p>
+<h3 id="5.2.1-TP-の計算式">5.2.1 TP の計算式</h3>
+<pre><code>BUY の場合:  TP = エントリー価格 + ストップ幅 ×【リミットの損益比】
+SELL の場合: TP = エントリー価格 - ストップ幅 ×【リミットの損益比】
+</code></pre>
+<h3 id="5.2.2-計算例">5.2.2 計算例</h3>
+<p>ストップ幅 30 pips、<code>リミットの損益比 = 2.0</code> の場合:<br>
+→ TP はエントリーから <strong>60 pips</strong> の位置に自動設定されます（リスク 1 に対してリワード 2）</p>
+<h3 id="5.2.3-関連パラメータ">5.2.3 関連パラメータ</h3>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>リミット設定ON/OFF</code></td>
+<td><code>true</code></td>
+<td>TP 自動設定の ON/OFF</td>
+</tr>
+<tr>
+<td><code>リミットの損益比</code></td>
+<td><code>2.0</code></td>
+<td>リスクリワード比（TP 距離 ÷ ストップ距離）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5.3-RR-Box（リスクリワード可視化）">5.3 RR Box（リスクリワード可視化）</h2>
+<p>指値/逆指値モードでストップラインとエントリーラインの両方が配置されると、リスク区間とリワード区間がチャート上に矩形で表示されます。</p>
+<h3 id="5.3.1-RR-Box-の見方">5.3.1 RR Box の見方</h3>
+<p><img alt="RR Box 図解" src="images/rr_box_diagram.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>ゾーン</th>
+<th>表示色（ダークテーマ）</th>
+<th>表示色（ライトテーマ）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Risk Box</strong>（リスク区間）</td>
+<td>極暗い赤</td>
+<td>薄い赤</td>
+</tr>
+<tr>
+<td><strong>Reward Box</strong>（リワード区間）</td>
+<td>極暗い緑</td>
+<td>薄い青</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Reward Box は <code>リミット設定ON/OFF = true</code> の場合のみ表示されます。</p>
+</blockquote>
+<h3 id="5.3.2-ライン移動への追従">5.3.2 ライン移動への追従</h3>
+<p>ストップラインまたはエントリーラインをドラッグして移動すると、RR Box のサイズが更新されます。
+チャートのカラーテーマを変更した場合も、背景色に合わせて自動的に色が切り替わります。</p>
+<h3 id="5.3.3-RR-Box-の削除タイミング">5.3.3 RR Box の削除タイミング</h3>
+<p>以下の操作を行うと RR Box は自動的に削除されます:</p>
+<ul>
+<li><strong>ORDER</strong> ボタンで注文を発注したとき</li>
+<li><strong>CLEAR</strong> ボタンでラインを削除したとき</li>
+<li><strong>MODE</strong> ボタンで他のモードに切り替えたとき</li>
+</ul>
+<h3 id="5.3.4-関連パラメータ">5.3.4 関連パラメータ</h3>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>リスクリワードエリア表示ON/OFF</code></td>
+<td><code>true</code></td>
+<td>RR Box 表示の ON/OFF</td>
+</tr>
+<tr>
+<td><code>リミット設定ON/OFF</code></td>
+<td><code>true</code></td>
+<td>Reward Box 表示の ON/OFF（TP 自動設定と連動）</td>
+</tr>
+<tr>
+<td><code>リミットの損益比</code></td>
+<td><code>2.0</code></td>
+<td>Reward Box のサイズ（RR 比）</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="RR Box 拡大イメージ（ダークテーマ）" src="./images/ss_05_rrbox_zoom_dark.png" width="292" height="245" /></p>
+<p><img alt="RR Box 拡大イメージ（ライトテーマ）" src="./images/ss_05_rrbox_zoom_light.png" width="292" height="245" /></p>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-06_break_even"></a></p>
+<h1 id="6.-ブレークイーブン-(BE)-機能">6. ブレークイーブン (BE) 機能</h1>
+<p>ブレークイーブン機能は、ポジション保有中に <strong>BE</strong> ボタンをクリックするだけで、ストップロスを建値付近に移動させる機能です。
+含み益が出た状態でリスクをゼロ（またはプラス）に変えることができます。</p>
+<h2 id="6.1-基本的な使い方">6.1 基本的な使い方</h2>
+<pre><code>1. ポジションを保有する
+        ↓
+2. 含み益が十分に出たタイミングを待つ
+        ↓
+3. BE ボタンをクリック
+    → 確認ダイアログが表示される（デフォルトは「いいえ」が選択状態）
+        ↓
+4. 「はい」を選択する
+        ↓
+5. SL が建値 ± BEオフセット幅(pips) の位置に移動する
+</code></pre>
+<h2 id="6.2-発動条件">6.2 発動条件</h2>
+<p>BE ボタンを押しても、以下の条件を満たさない場合は SL が移動しません。</p>
+<h3 id="6.2.1-BUY-ポジションの場合">6.2.1 BUY ポジションの場合</h3>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bid &gt; 建値 + BEオフセット幅(pips)</code></td>
+<td>現在価格が建値 + オフセットを上回っていること（十分な含み益）</td>
+</tr>
+<tr>
+<td><code>SL = 0 または SL &lt; 建値 + BEオフセット幅(pips)</code></td>
+<td>SL が未設定、またはまだ移動先より下にあること（すでに BE 済みでないこと）</td>
+</tr>
+</tbody>
+</table>
+<p>移動先: <code>建値 + BEオフセット幅(pips)</code></p>
+<h3 id="6.2.2-SELL-ポジションの場合">6.2.2 SELL ポジションの場合</h3>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ask &lt; 建値 - BEオフセット幅(pips)</code></td>
+<td>現在価格が建値 - オフセットを下回っていること（十分な含み益）</td>
+</tr>
+<tr>
+<td><code>SL = 0 または SL &gt; 建値 - BEオフセット幅(pips)</code></td>
+<td>SL が未設定、またはまだ移動先より上にあること（すでに BE 済みでないこと）</td>
+</tr>
+</tbody>
+</table>
+<p>移動先: <code>建値 - BEオフセット幅(pips)</code></p>
+<h2 id="6.3-BEオフセット幅(pips)-とは">6.3 BEオフセット幅(pips) とは</h2>
+<p><code>BEオフセット幅(pips)</code> は SL を建値からどれだけオフセット（ずらした位置）に移動するかを指定します。</p>
+<table>
+<thead>
+<tr>
+<th>設定値</th>
+<th>SL の移動先</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>ちょうど建値</td>
+<td>リスクゼロ（損益分岐点）</td>
+</tr>
+<tr>
+<td><code>2</code>（デフォルト）</td>
+<td>建値 + 2 pips（BUY の場合）</td>
+<td>わずかなプラスを確保</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>オフセットを大きくすると「確実にプラスで終わる」位置に SL を移動できますが、その分 BE が発動するタイミングが遅くなります。</p>
+</blockquote>
+<h2 id="6.4-複数ポジションの場合">6.4 複数ポジションの場合</h2>
+<p>EA を設置したチャートの銘柄で、EA のマジックナンバー（<code>マジックナンバー</code> パラメータで変更可能）が一致する全ポジションに対して BE を適用します。
+条件を満たしているポジションのみ SL が移動します。TP は変更されません。</p>
+<h2 id="6.5-関連パラメータ">6.5 関連パラメータ</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ブレークイーブン機能ON/OFF</code></td>
+<td><code>true</code></td>
+<td>ブレークイーブン機能の ON/OFF</td>
+</tr>
+<tr>
+<td><code>BEオフセット幅(pips)</code></td>
+<td><code>2</code></td>
+<td>BE 移動時のオフセット幅（pips）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><code>ブレークイーブン機能ON/OFF= false</code> に設定すると、BE ボタン自体がパネルに表示されません。</p>
+</blockquote>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-07_alerts"></a></p>
+<h1 id="7.-アラート機能">7. アラート機能</h1>
+<p>アラート機能は、指定した価格レベルに価格が到達したときに通知を送る機能です。
+チャートに複数のアラートラインを設置して、ブレイクアウトポイントや重要な価格帯を監視できます。</p>
+<h2 id="7.1-基本的な使い方">7.1 基本的な使い方</h2>
+<h3 id="7.1.1-アラートラインの設置">7.1.1 アラートラインの設置</h3>
+<pre><code>1. ALERT ボタンをクリック
+   → チャート中央付近に水平のアラートラインが追加される
+   → クリックするたびに新しいラインが追加される（最大【アラートライン最大本数】本）
+         ↓
+2. ラインをドラッグして監視したい価格レベルに移動
+         ↓
+3. 価格がラインを通過したときにアラートが発火する
+</code></pre>
+<h3 id="7.1.2-ライン配置の仕組み">7.1.2 ライン配置の仕組み</h3>
+<p>ALERT ボタンを押すたびに、チャートの表示範囲の中心価格を基準に新しいラインが配置されます。</p>
+<ul>
+<li>1 本目: 中心価格</li>
+<li>2 本目以降: 中心価格から下・上の順に、交互にオフセットした位置</li>
+</ul>
+<p><img alt="アラートライン配置例" src="./images/ss_07_alert_lines.png" width="645" height="439" /></p>
+<h2 id="7.2-通知方法">7.2 通知方法</h2>
+<p>アラートが発火すると、以下の方法で通知されます（各種を個別に ON/OFF 可能）。</p>
+<table>
+<thead>
+<tr>
+<th>通知方法</th>
+<th>パラメータ</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ポップアップ</td>
+<td><code>ポップアップON/OFF</code></td>
+<td><code>true</code></td>
+<td>MT5 のアラートダイアログを表示</td>
+</tr>
+<tr>
+<td>メール</td>
+<td><code>メール通知ON/OFF</code></td>
+<td><code>true</code></td>
+<td>MT5 のメール設定に従って送信</td>
+</tr>
+<tr>
+<td>プッシュ通知</td>
+<td><code>プッシュ通知ON/OFF</code></td>
+<td><code>true</code></td>
+<td>MT5 モバイルアプリへのプッシュ通知</td>
+</tr>
+</tbody>
+</table>
+<p>通知には、銘柄・時間足・到達した価格が含まれます（例: <code>[MA5] USDJPY H1: 159.456 に到達しました</code>）。
+アラートラインのプロパティの「説明」欄に文字を入力しておくと、その内容がメモとして通知に追加されます。</p>
+<blockquote>
+<p>アラートが発火したラインは <strong>自動的に削除</strong> されます。同じ価格への再通知を防ぎます。</p>
+<p>メールおよびプッシュ通知を使用するには、MT5 のツール → オプション の <strong>メール</strong> タブ / <strong>通知</strong> タブで送信設定が必要です。</p>
+</blockquote>
+<p><img alt="アラートポップアップ" src="./images/ss_07_alert_popup.png" width="645" height="439" /></p>
+<h2 id="7.3-アラート判定のタイミング">7.3 アラート判定のタイミング</h2>
+<p>アラートは <strong>タイマー処理</strong>（デフォルト 5 秒間隔）で判定されます。
+ティック毎の判定ではないため、若干の遅延が生じる場合があります。</p>
+<h3 id="7.3.1-判定条件">7.3.1 判定条件</h3>
+<p>前回チェック時の Bid 価格と現在の Bid 価格がアラートラインを挟んでいる場合（上抜けまたは下抜け）に発火します。</p>
+<h2 id="7.4-アラートラインの種類">7.4 アラートラインの種類</h2>
+<p>MetaAdapter 5 は ALERT ボタンで設置した水平ラインをアラート対象として監視します。</p>
+<blockquote>
+<p>アラート発火後に <strong>自動削除</strong> されます</p>
+<p>アラートラインは、<strong>CLEAR</strong> ボタンを押したとき、および成行モード・指値/逆指値モードで発注に成功したときにも削除されます。</p>
+</blockquote>
+<h2 id="7.5-関連パラメータ">7.5 関連パラメータ</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>アラート機能ON/OFF</code></td>
+<td><code>true</code></td>
+<td>アラート機能全体の ON/OFF</td>
+</tr>
+<tr>
+<td><code>アラートチェック周期(秒)</code></td>
+<td><code>5</code></td>
+<td>アラート判定の間隔（秒）</td>
+</tr>
+<tr>
+<td><code>ポップアップON/OFF</code></td>
+<td><code>true</code></td>
+<td>ポップアップ通知の ON/OFF</td>
+</tr>
+<tr>
+<td><code>メール通知ON/OFF</code></td>
+<td><code>true</code></td>
+<td>メール通知の ON/OFF</td>
+</tr>
+<tr>
+<td><code>プッシュ通知ON/OFF</code></td>
+<td><code>true</code></td>
+<td>プッシュ通知の ON/OFF</td>
+</tr>
+<tr>
+<td><code>アラートライン最大本数</code></td>
+<td><code>3</code></td>
+<td>アラートラインの最大設置本数</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><code>アラート機能ON/OFF= false</code> に設定すると ALERT ボタンが表示されなくなります。</p>
+</blockquote>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-08_grid"></a></p>
+<h1 id="8.-グリッド表示">8. グリッド表示</h1>
+<p>グリッド表示機能は、チャート上に一定の pips 間隔で水平グリッド線を描画する機能です。
+重要な価格帯の視認性を高めたり、エントリーポイントの検討に役立てることができます。</p>
+<h2 id="8.1-基本的な使い方">8.1 基本的な使い方</h2>
+<p>デフォルトでは OFF になっています。<code>グリッド表示ON/OFF= true</code> に設定すると有効になります。</p>
+<p>チャートの表示範囲に合わせてグリッド線が自動的に生成され、チャートをスクロールしても追従します。</p>
+<h2 id="8.2-グリッド線の特徴">8.2 グリッド線の特徴</h2>
+<ul>
+<li>チャート背景にグリッド線が表示されます</li>
+<li>グリッド線は <strong>選択不可・非インタラクティブ</strong> のため、ライン操作の邪魔になりません</li>
+<li>EA を取り外すか、<code>グリッド表示ON/OFF= false</code> にするとグリッド線はすべて削除されます</li>
+</ul>
+<p><img alt="グリッド表示例" src="./images/ss_08_grid.png" width="645" height="439" /></p>
+<h2 id="8.3-関連パラメータ">8.3 関連パラメータ</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>グリッド表示ON/OFF</code></td>
+<td><code>false</code></td>
+<td>グリッド表示の ON/OFF</td>
+</tr>
+<tr>
+<td><code>グリッド幅(pips)</code></td>
+<td><code>100</code></td>
+<td>グリッド線の間隔（pips）。10 以上の値を設定</td>
+</tr>
+<tr>
+<td><code>グリッド線色</code></td>
+<td><code>DimGray</code>（暗いグレー）</td>
+<td>グリッド線の色</td>
+</tr>
+<tr>
+<td><code>グリッド線種別</code></td>
+<td><code>Dot</code>（点線）</td>
+<td>グリッド線のスタイル</td>
+</tr>
+<tr>
+<td><code>グリッド線太さ</code></td>
+<td><code>1</code></td>
+<td>グリッド線の太さ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8.3.1-グリッド線種別の選択肢">8.3.1 グリッド線種別の選択肢</h3>
+<table>
+<thead>
+<tr>
+<th>値</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Solid</code></td>
+<td>実線</td>
+</tr>
+<tr>
+<td><code>Dash</code></td>
+<td>破線</td>
+</tr>
+<tr>
+<td><code>Dot</code></td>
+<td>点線（デフォルト）</td>
+</tr>
+<tr>
+<td><code>Dashdot</code></td>
+<td>一点鎖線</td>
+</tr>
+<tr>
+<td><code>Dashdotdot</code></td>
+<td>二点鎖線</td>
+</tr>
+</tbody>
+</table>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-09_parameters"></a></p>
+<h1 id="9.-パラメータ設定リファレンス">9. パラメータ設定リファレンス</h1>
+<p>EA をチャートにアタッチする際、またはチャート上で F7 キーを押して設定画面を開くと、<strong>インプット</strong> タブで以下のパラメータを変更できます。</p>
+<p><img alt="パラメータ" src="./images/ss_09_parameters.png" width="717" height="918" /></p>
+<h2 id="9.1-ライセンス設定">9.1 ライセンス設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ライセンスキー</code></td>
+<td>string</td>
+<td><code>""</code></td>
+<td>本番口座で使用する場合に、購入時に発行されたライセンスキーを入力してください。デモ口座では空欄のままで構いません（<a href="#2.4-ライセンス認証">2.4 ライセンス認証</a>）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.2-ボタン表示設定">9.2 ボタン表示設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>注文ボタンの位置</code></td>
+<td>選択</td>
+<td><code>右側</code></td>
+<td>ボタンパネルの表示位置（右側 / 左側）</td>
+</tr>
+<tr>
+<td>ボタンの色</td>
+<td>—</td>
+<td>—</td>
+<td>各ボタンの色は固定です。変更できません（<a href="#3.2.2-操作ボタン">色の一覧</a>）。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.3-注文モード設定">9.3 注文モード設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>指値MODE有効</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>指値/逆指値モードの有効/無効</td>
+</tr>
+<tr>
+<td><code>成行MODE有効</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>成行モードの有効/無効</td>
+</tr>
+<tr>
+<td><code>固定MODE有効</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>固定 pips モードの有効/無効</td>
+</tr>
+<tr>
+<td><code>固定MODE時のストップ幅初期値(pips)</code></td>
+<td>int</td>
+<td><code>30</code></td>
+<td>固定 pips モードのストップ幅初期値（pips）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>少なくとも 1 つのモードを有効にしてください。すべて無効にすると EA が起動できません。</p>
+<p>起動時のモードは、有効なモードのうち 指値/逆指値 → 成行 → 固定 pips の順で最初のものになります。</p>
+</blockquote>
+<h2 id="9.4-ロット数設定（マネーマネジメント）">9.4 ロット数設定（マネーマネジメント）</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ストップ幅からロット数を自動計算</code></td>
+<td>選択</td>
+<td><code>リスク割合ベースで計算</code></td>
+<td>ロット計算モード</td>
+</tr>
+<tr>
+<td><code>許容リスク割合(％)</code></td>
+<td>double</td>
+<td><code>3.0</code></td>
+<td>許容リスク割合（%）。<code>リスク割合ベースで計算</code> 使用時に有効</td>
+</tr>
+<tr>
+<td><code>許容リスク金額</code></td>
+<td>double</td>
+<td><code>0.0</code></td>
+<td>許容リスク金額。<code>金額ベースで計算</code> 使用時に有効</td>
+</tr>
+<tr>
+<td><code>固定ロット数</code></td>
+<td>double</td>
+<td><code>1.0</code></td>
+<td>固定ロット数。<code>しない(固定ロット数)</code> 使用時に有効</td>
+</tr>
+</tbody>
+</table>
+<h3 id="9.4.1-ストップ幅からロット数を自動計算-の選択肢:">9.4.1 <code>ストップ幅からロット数を自動計算</code> の選択肢:</h3>
+<table>
+<thead>
+<tr>
+<th>値</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>リスク割合ベースで計算</code></td>
+<td>口座残高 × <code>許容リスク割合(％)</code> % をリスクとしてロット計算</td>
+</tr>
+<tr>
+<td><code>金額ベースで計算</code></td>
+<td><code>許容リスク金額</code> の金額をリスクとしてロット計算</td>
+</tr>
+<tr>
+<td><code>しない(固定ロット数)</code></td>
+<td><code>固定ロット数</code> の値で固定発注</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.5-リミット設定">9.5 リミット設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>リミット設定ON/OFF</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>TP（テイクプロフィット）自動設定の ON/OFF</td>
+</tr>
+<tr>
+<td><code>リミットの損益比</code></td>
+<td>double</td>
+<td><code>2.0</code></td>
+<td>リスクリワード比（TP 距離 ÷ ストップ距離）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.6-リスクリワード表示設定">9.6 リスクリワード表示設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>リスクリワードエリア表示ON/OFF</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>RR Box（リスクリワード矩形）表示の ON/OFF</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.7-グリッド表示設定">9.7 グリッド表示設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>グリッド表示ON/OFF</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>グリッド表示の ON/OFF</td>
+</tr>
+<tr>
+<td><code>グリッド幅(pips)</code></td>
+<td>int</td>
+<td><code>100</code></td>
+<td>グリッド線の間隔（pips、10 以上）</td>
+</tr>
+<tr>
+<td><code>グリッド線色</code></td>
+<td>color</td>
+<td><code>DimGray</code></td>
+<td>グリッド線の色</td>
+</tr>
+<tr>
+<td><code>グリッド線種別</code></td>
+<td>選択</td>
+<td><code>Dot</code></td>
+<td>グリッド線のスタイル</td>
+</tr>
+<tr>
+<td><code>グリッド線太さ</code></td>
+<td>int</td>
+<td><code>1</code></td>
+<td>グリッド線の太さ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.8-アラート機能設定">9.8 アラート機能設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>アラート機能ON/OFF</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>アラート機能の ON/OFF</td>
+</tr>
+<tr>
+<td><code>アラートチェック周期(秒)</code></td>
+<td>int</td>
+<td><code>5</code></td>
+<td>アラート判定の間隔（秒）</td>
+</tr>
+<tr>
+<td><code>ポップアップON/OFF</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>ポップアップ通知の ON/OFF</td>
+</tr>
+<tr>
+<td><code>メール通知ON/OFF</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>メール通知の ON/OFF</td>
+</tr>
+<tr>
+<td><code>プッシュ通知ON/OFF</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>プッシュ通知の ON/OFF</td>
+</tr>
+<tr>
+<td><code>アラートライン最大本数</code></td>
+<td>int</td>
+<td><code>3</code></td>
+<td>アラートラインの最大設置本数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.9-ブレークイーブン設定">9.9 ブレークイーブン設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ブレークイーブン機能ON/OFF</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>ブレークイーブン機能の ON/OFF</td>
+</tr>
+<tr>
+<td><code>BEオフセット幅(pips)</code></td>
+<td>int</td>
+<td><code>2</code></td>
+<td>BE 移動時のオフセット幅（pips）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.10-その他設定">9.10 その他設定</h2>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>マジックナンバー</code></td>
+<td>int</td>
+<td><code>840256</code></td>
+<td>EA のマジックナンバー（注文識別用）。通常は変更不要ですが、複数 EA 併用時に変更可能</td>
+</tr>
+<tr>
+<td><code>スリッページ</code></td>
+<td>int</td>
+<td><code>30</code></td>
+<td>許容スリッページ（ポイント）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9.11-パラメータ設定のバリデーション">9.11 パラメータ設定のバリデーション</h2>
+<p>以下の条件を満たさない場合、エラーの内容がダイアログで表示され、EA は起動に失敗します。</p>
+<table>
+<thead>
+<tr>
+<th>チェック内容</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注文モード</td>
+<td>少なくとも 1 つのモードが有効であること</td>
+</tr>
+<tr>
+<td>固定 pips ストップ幅</td>
+<td>固定モード有効時: <code>固定MODE時のストップ幅初期値(pips) &gt; 0</code></td>
+</tr>
+<tr>
+<td>リスク割合（下限）</td>
+<td><code>リスク割合ベースで計算</code> 時: <code>許容リスク割合(％) &gt; 0</code></td>
+</tr>
+<tr>
+<td>リスク割合（上限）</td>
+<td><code>リスク割合ベースで計算</code> 時: <code>許容リスク割合(％) &lt;= 100</code></td>
+</tr>
+<tr>
+<td>リスク金額</td>
+<td><code>金額ベースで計算</code> 時: <code>許容リスク金額 &gt; 0</code></td>
+</tr>
+<tr>
+<td>固定ロット</td>
+<td><code>しない(固定ロット数)</code> 時: <code>固定ロット数 &gt; 0</code></td>
+</tr>
+<tr>
+<td>リスクリワード比</td>
+<td><code>リミット設定ON/OFF=true</code> 時: <code>リミットの損益比 &gt; 0</code></td>
+</tr>
+<tr>
+<td>スリッページ</td>
+<td><code>スリッページ &gt;= 0</code></td>
+</tr>
+<tr>
+<td>BE オフセット幅</td>
+<td><code>ブレークイーブン機能ON/OFF=true</code> 時: <code>BEオフセット幅(pips) &gt;= 0</code></td>
+</tr>
+<tr>
+<td>グリッド幅</td>
+<td><code>グリッド表示ON/OFF=true</code> 時: <code>グリッド幅(pips) &gt;= 10</code></td>
+</tr>
+<tr>
+<td>アラートチェック周期</td>
+<td><code>アラート機能ON/OFF=true</code> 時: <code>アラートチェック周期(秒) &gt; 0</code></td>
+</tr>
+<tr>
+<td>アラートライン最大本数</td>
+<td><code>アラート機能ON/OFF=true</code> 時: <code>アラートライン最大本数 &gt; 0</code></td>
+</tr>
+</tbody>
+</table>
+<!-- [← 目次へ](#page-index) -->
+
+<hr />
+<p><a id="page-10_faq"></a></p>
+<h1 id="10.-よくある質問-/-トラブルシューティング">10. よくある質問 / トラブルシューティング</h1>
+<h2 id="10.1-インストール・起動">10.1 インストール・起動</h2>
+<h3 id="10.1.1-Q:-EA-をチャートにアタッチしても何も表示されない">10.1.1 Q: EA をチャートにアタッチしても何も表示されない</h3>
+<p><strong>確認事項:</strong></p>
+<ol>
+<li>
+<p><strong>チャートの左上にメッセージが表示されていないか確認する</strong></p>
+<ul>
+<li>ライセンス認証に失敗すると、チャートの左上にメッセージが表示され、EA は起動しません（<a href="#10.1.2-Q:-ライセンスエラーが表示される">10.1.2</a>）</li>
+</ul>
+</li>
+<li>
+<p><strong>パラメータエラーのダイアログが表示されていないか確認する</strong></p>
+<ul>
+<li>パラメータの値が条件を満たさない場合、EA は起動しません（<a href="#9.11-パラメータ設定のバリデーション">9.11 パラメータ設定のバリデーション</a>）</li>
+</ul>
+</li>
+<li>
+<p><strong>MT5 のツールボックス → エキスパート タブのログを確認する</strong></p>
+<ul>
+<li>起動に失敗した理由が記録されています</li>
+</ul>
+</li>
+<li>
+<p><strong>ON/OFF ボタンでパネルを非表示にしていないか確認する</strong></p>
+<ul>
+<li>チャート下部の角にある矢印のボタン（<strong>ON/OFF ボタン</strong>）をクリックすると、ボタンパネルが表示されます</li>
+</ul>
+</li>
+<li>
+<p><strong>ナビゲータの一覧に EA が表示されているか確認する</strong></p>
+<ul>
+<li>表示されていない場合は、<code>kis_MetaAdapter5_v100.ex5</code> が <code>MQL5/Experts/</code> に配置されているか確認し、MT5 を再起動してください</li>
+</ul>
+</li>
+</ol>
+<h3 id="10.1.2-Q:-ライセンスエラーが表示される">10.1.2 Q: ライセンスエラーが表示される</h3>
+<p><strong>確認事項:</strong></p>
+<ol>
+<li>
+<p>本番口座で使用する場合、<code>ライセンスキー</code> パラメータにライセンスキーが正しく入力されているか確認する</p>
+<ul>
+<li>コピー＆ペーストを推奨します</li>
+<li>大文字・小文字の違い、ハイフンと空白の有無は認証に影響しません</li>
+</ul>
+</li>
+<li>
+<p>MT5 でログイン中の口座番号が、ライセンスキーに登録した口座番号と一致しているか確認する</p>
+<ul>
+<li>メッセージ「ライセンスキーが無効か、口座 （口座番号） が登録されていません」に、ログイン中の口座番号が表示されます</li>
+</ul>
+</li>
+<li>
+<p>MT5 が口座にログインしているか確認する</p>
+</li>
+<li>
+<p>ライセンスキーの有効期限が切れていないか確認する</p>
+</li>
+</ol>
+<p>メッセージごとの原因と対処は <a href="#2.4.4-認証に失敗した場合">2.4.4 認証に失敗した場合</a> を参照してください。
+認証にインターネット接続と DLL は使用しません。</p>
+<h2 id="10.2-ロット計算">10.2 ロット計算</h2>
+<h3 id="10.2.1-Q:-ロット数が想定より少ない-/-多い">10.2.1 Q: ロット数が想定より少ない / 多い</h3>
+<p><strong>原因と対処法:</strong></p>
+<table>
+<thead>
+<tr>
+<th>原因</th>
+<th>対処法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ストップ幅が 3 pips 未満（3 pips として計算されます）</td>
+<td>ストップラインをより遠くに移動してください</td>
+</tr>
+<tr>
+<td>計算結果がブローカーの最小ロットを下回った（最小ロットで発注されます）</td>
+<td>実際のリスク金額が設定値より大きくなります。情報表示ラベルの <code>Risk</code> を確認し、ストップ幅を狭めるか、発注を見送ってください</td>
+</tr>
+<tr>
+<td>計算結果がブローカーの最大ロットを上回った（最大ロットで発注されます）</td>
+<td>リスク金額またはリスク割合を下げるか、ストップ幅を広げてください</td>
+</tr>
+<tr>
+<td><code>しない(固定ロット数)</code> モードになっている</td>
+<td><code>固定ロット数</code> の値で発注されます。自動計算する場合は <code>ストップ幅からロット数を自動計算</code> を変更してください</td>
+</tr>
+<tr>
+<td>FX 以外の銘柄（貴金属・株価指数・暗号資産など）で使用している</td>
+<td>本製品は FX 通貨ペア専用です。FX 以外の銘柄では使用しないでください（<a href="#10.6.2-Q:-FX-以外の銘柄で使用できますか">10.6.2</a>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10.2.2-Q:-計算されたロット数が期待値と異なる">10.2.2 Q: 計算されたロット数が期待値と異なる</h3>
+<p>ロット数は通貨ペアの<strong>ロットステップ単位に切り捨て</strong>されます。
+例: 計算結果が 0.127 lot → 0.12 lot（ロットステップ 0.01 の場合）</p>
+<h2 id="10.3-注文・エントリー">10.3 注文・エントリー</h2>
+<h3 id="10.3.1-Q:-ENTRY-ボタンを押しても注文が入らない">10.3.1 Q: ENTRY ボタンを押しても注文が入らない</h3>
+<p><strong>確認事項:</strong></p>
+<ol>
+<li>ストップラインが配置されているか確認する（成行モードの場合）<ul>
+<li>配置されていない場合は、STOP ボタンを押すよう求めるメッセージが表示されます</li>
+</ul>
+</li>
+<li>現在価格とストップラインの位置関係を確認する<ul>
+<li>Ask &gt; ストップライン → BUY として処理されます</li>
+<li>Bid &lt; ストップライン → SELL として処理されます</li>
+<li>ストップラインがスプレッド内にある場合は発注されません</li>
+</ul>
+</li>
+<li>MT5 の「アルゴリズム取引」が有効になっているか確認する<ul>
+<li>ツールバーの「アルゴリズム取引」ボタンと、EA の設定画面（F7 キー）→ <strong>共有</strong> タブの「アルゴリズム取引を許可」の両方を有効にしてください</li>
+<li>無効の場合、EA は最大 30 秒待機したあと、注文を発注せずに処理を終了します（エキスパート タブに記録されます）</li>
+</ul>
+</li>
+</ol>
+<h3 id="10.3.2-Q:-ORDER-ボタンを押しても注文が入らない">10.3.2 Q: ORDER ボタンを押しても注文が入らない</h3>
+<p>指値/逆指値モードでは STOP ライン・ENTRY ライン<strong>両方</strong>が配置されている必要があります。
+片方しか配置されていない場合は、もう片方のラインも配置してください。</p>
+<h3 id="10.3.3-Q:-「注文失敗」のメッセージが表示される">10.3.3 Q: 「注文失敗」のメッセージが表示される</h3>
+<p>取引サーバーが注文を受け付けなかった場合、<code>[KisMeAd5] 注文失敗 (Buy) エラーコード: 10019</code> のようなメッセージが表示されます。エラーコードは MT5 の取引サーバーのリターンコードです。</p>
+<table>
+<thead>
+<tr>
+<th>エラーコード</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10016</code></td>
+<td>ストップロスまたはテイクプロフィットの価格が無効（現在価格に近すぎる等）</td>
+</tr>
+<tr>
+<td><code>10018</code></td>
+<td>市場が閉じている</td>
+</tr>
+<tr>
+<td><code>10019</code></td>
+<td>証拠金が不足している</td>
+</tr>
+<tr>
+<td><code>10030</code></td>
+<td>注文の執行方式（フィリング）が無効</td>
+</tr>
+</tbody>
+</table>
+<p>上記以外のエラーコードは、エキスパート タブのログに英語の説明とあわせて記録されます。</p>
+<h2 id="10.4-アラート">10.4 アラート</h2>
+<h3 id="10.4.1-Q:-アラートが発火しない">10.4.1 Q: アラートが発火しない</h3>
+<p><strong>確認事項:</strong></p>
+<ol>
+<li><code>アラート機能ON/OFF= true</code> になっているか確認する</li>
+<li><code>ポップアップON/OFF</code>、<code>メール通知ON/OFF</code>、<code>プッシュ通知ON/OFF</code> のいずれかが <code>true</code> になっているか確認する</li>
+<li>アラートラインが正しく配置されているか確認する（ALERT ボタンで設置したラインのみが対象です）</li>
+<li>メール/プッシュ通知の場合、MT5 の通知設定が完了しているか確認する<ul>
+<li>ツール → オプション の <strong>メール</strong> タブ / <strong>通知</strong> タブで設定</li>
+</ul>
+</li>
+</ol>
+<h3 id="10.4.2-Q:-アラートが発火しても通知が届かない">10.4.2 Q: アラートが発火しても通知が届かない</h3>
+<p><strong>メール通知が届かない場合:</strong></p>
+<ul>
+<li>ツール → オプション → <strong>メール</strong> タブ で SMTP 設定を確認してください</li>
+</ul>
+<p><strong>プッシュ通知が届かない場合:</strong></p>
+<ul>
+<li>MT5 モバイルアプリの MetaQuotes ID が、ツール → オプション → <strong>通知</strong> タブ に登録されているか確認してください</li>
+</ul>
+<h3 id="10.4.3-Q:-アラートラインが消えた">10.4.3 Q: アラートラインが消えた</h3>
+<p>アラートラインは、以下のときに削除されます。</p>
+<ul>
+<li>アラートが発火したとき</li>
+<li><strong>CLEAR</strong> ボタンを押したとき</li>
+<li>成行モード・指値/逆指値モードで発注に成功したとき</li>
+</ul>
+<h2 id="10.5-ライン操作">10.5 ライン操作</h2>
+<h3 id="10.5.1-Q:-ラインがドラッグできない">10.5.1 Q: ラインがドラッグできない</h3>
+<p>すべてのラインはドラッグ可能です。配置した直後のラインは選択状態（端にハンドルが表示）になっています。
+選択が外れている場合は、ラインをダブルクリックして選択状態にしてからドラッグしてください。</p>
+<h3 id="10.5.2-Q:-CLEAR-で削除されないラインがある">10.5.2 Q: CLEAR で削除されないラインがある</h3>
+<p><strong>CLEAR ボタンが削除するもの:</strong></p>
+<ul>
+<li>EA が配置したストップライン・エントリーライン・RR Box・アラートライン</li>
+</ul>
+<p><strong>CLEAR ボタンが削除しないもの:</strong></p>
+<ul>
+<li>ユーザーが手動で描画したライン</li>
+<li>グリッド線</li>
+</ul>
+<h3 id="10.5.3-Q:-STOP-ボタンのラインが-ZigZag-のピークに配置されない">10.5.3 Q: STOP ボタンのラインが ZigZag のピークに配置されない</h3>
+<p>STOP ボタンは MT5 に標準で付属する ZigZag インジケーター（<code>MQL5/Indicators/Examples/ZigZag</code>）を使用します。
+このインジケーターが見つからない場合、またはピークが見つからない場合は、1 本前のローソク足の安値/高値にストップラインが配置されます。
+<code>MQL5/Indicators/Examples/</code> フォルダに ZigZag が存在するか確認してください。</p>
+<h2 id="10.6-その他">10.6 その他</h2>
+<h3 id="10.6.1-Q:-チャートに余計なグリッドが表示される">10.6.1 Q: チャートに余計なグリッドが表示される</h3>
+<p><code>グリッド表示ON/OFF = false</code> に設定してください（デフォルトは OFF）。
+EA を取り外してもグリッド線は自動削除されます。</p>
+<h3 id="10.6.2-Q:-FX-以外の銘柄で使用できますか">10.6.2 Q: FX 以外の銘柄で使用できますか</h3>
+<p>使用できません。本製品は FX 通貨ペア専用です。</p>
+<p>貴金属・株価指数・暗号資産などの銘柄では動作確認をしておらず、ロット数が意図と異なる値になる、注文が拒否される、といったことが起こりえます。FX 以外の銘柄では使用しないでください。</p>
+<!-- [← 目次へ](#page-index) -->
+</body>
+</html>

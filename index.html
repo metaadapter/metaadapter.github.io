@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetaAdapter 5 (MT5 版) | MetaTrader 5 向け 裁量トレード補助 EA</title>
+  <meta name="description" content="MetaAdapter 5 (MT5 版) は、MetaTrader 5 のチャート上のボタンとラインで発注・ロット計算・ブレークイーブンを行う裁量トレード補助 EA です。デモ口座ではライセンスキーなしで全機能を試せます。">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'YuGothic',
+                   'Noto Sans CJK JP', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #222;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+    h1 {
+      font-size: 26px;
+      line-height: 1.4;
+      border-bottom: 2px solid #2c5f9e;
+      padding-bottom: 8px;
+      color: #1a3a66;
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 19px;
+      border-bottom: 1px solid #b0c4de;
+      padding-bottom: 4px;
+      color: #2c5f9e;
+      margin-top: 44px;
+    }
+    h3 { font-size: 16px; color: #333; margin-top: 28px; }
+    .lead { font-size: 16px; margin: 12px 0 20px; }
+    nav { font-size: 13px; margin: 0 0 20px; }
+    nav a { margin-right: 14px; white-space: nowrap; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+    th {
+      background: #dce8f7; color: #1a3a66; padding: 7px 12px;
+      border: 1px solid #b0c4de; text-align: left; vertical-align: top;
+    }
+    td { padding: 7px 12px; border: 1px solid #ccc; vertical-align: top; }
+    table.spec th { width: 30%; }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 20px 0; text-align: center; }
+    figcaption { font-size: 13px; color: #555; }
+    a { color: #2c5f9e; }
+    .note {
+      border-left: 3px solid #2c5f9e; background: #f5f8ff;
+      margin: 16px 0; padding: 10px 16px;
+    }
+    .caution {
+      border-left: 3px solid #c7254e; background: #fdf5f7;
+      margin: 16px 0; padding: 10px 16px;
+    }
+    .dl { list-style: none; padding: 0; margin: 16px 0; }
+    .dl li { margin: 10px 0; }
+    .btn {
+      display: inline-block; padding: 8px 18px; border-radius: 4px;
+      background: #2c5f9e; color: #fff; text-decoration: none; font-weight: bold;
+    }
+    .btn:hover { background: #1a3a66; }
+    .sub { font-size: 13px; color: #555; margin-left: 8px; }
+    .status {
+      display: inline-block; padding: 2px 10px; border-radius: 3px;
+      background: #eee; color: #444; font-size: 13px;
+    }
+    footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #e0e0e0; font-size: 13px; color: #555; }
+    @media (max-width: 600px) {
+      body { padding: 20px 14px 48px; }
+      table.spec th { width: 36%; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>MetaAdapter 5 (MT5 版)</h1>
+<p class="lead">MetaTrader 5 (MT5) 向けの裁量トレード補助 EA です。チャート上のボタンとラインで、発注・ロット数の計算・ブレークイーブンの操作を行えます。MetaAdapter 4 (MT4 版) と同じ機能を、同じ操作方法で MT5 で使えます。</p>
+
+<nav>
+  <a href="#features">主な機能</a>
+  <a href="#download">ダウンロード</a>
+  <a href="#requirements">動作環境</a>
+  <a href="#price">価格とライセンス</a>
+  <a href="#ma4">MetaAdapter 4 をお使いの方へ</a>
+  <a href="#contact">お問い合わせ</a>
+  <a href="#tokushoho">特定商取引法に基づく表記</a>
+</nav>
+
+<figure>
+  <img src="manual/images/ss_04_pending_rrbox.png" width="645" height="439" alt="MetaAdapter 5 を設置した MT5 のチャート。右側に注文ボタン、左上にストップ幅・リスク金額・ロット数が表示されている">
+  <figcaption>指値モードの画面。ストップラインとエントリーラインを置くと、リスク金額とロット数が左上に表示されます</figcaption>
+</figure>
+
+<h2 id="features">主な機能</h2>
+<table>
+  <tr><th>機能</th><th>説明</th></tr>
+  <tr><td>3 つの注文モード</td><td>成行 / 指値・逆指値 / 固定 pips を切り替えて発注</td></tr>
+  <tr><td>マネーマネジメント</td><td>ストップ幅とリスク許容度からロット数を自動計算</td></tr>
+  <tr><td>RR Box 表示</td><td>リスク区間とリワード区間をチャート上に色分け表示</td></tr>
+  <tr><td>TP 自動設定</td><td>リスクリワード比に基づいてテイクプロフィットを自動設定</td></tr>
+  <tr><td>ブレークイーブン</td><td>ボタン 1 つでストップロスを建値付近に移動</td></tr>
+  <tr><td>アラート通知</td><td>価格がラインに到達したことをポップアップ / メール / プッシュ通知で知らせる</td></tr>
+  <tr><td>グリッド表示</td><td>指定 pips 間隔の水平グリッドをチャートに描画</td></tr>
+  <tr><td>情報表示</td><td>リスク金額・ロット数・スプレッド・ローソク足の残り時間を表示</td></tr>
+</table>
+<p>各機能の使い方は <a href="manual/">ユーザーマニュアル</a> をご覧ください。</p>
+<p>本製品は発注の操作を補助するツールです。売買の判断や投資助言は行いません。</p>
+
+<h2 id="download">ダウンロード</h2>
+<div class="note">
+  デモ口座ではライセンスキーなしで全機能を使えます。<strong>購入の前に、デモ口座でお試しください。</strong>
+</div>
+<ul class="dl">
+  <li><a class="btn" href="download/kis_MetaAdapter5_v100.ex5" download>MetaAdapter 5 本体 (ex5)</a><span class="sub">kis_MetaAdapter5_v100.ex5 / バージョン 1.00</span></li>
+  <li><a class="btn" href="download/MetaAdapter5_UserManual.pdf">ユーザーマニュアル (PDF)</a><span class="sub">45 ページ</span></li>
+  <li><a href="manual/">ユーザーマニュアルをブラウザで読む</a></li>
+</ul>
+<h3>導入手順</h3>
+<ol>
+  <li>MT5 のメニュー「ファイル」→「データフォルダを開く」から <code>MQL5/Experts</code> を開き、<code>kis_MetaAdapter5_v100.ex5</code> を置きます</li>
+  <li>MT5 を再起動し、ナビゲータの「エキスパートアドバイザ(EA)」から FX 通貨ペアのチャートへドラッグ＆ドロップします</li>
+  <li>設定画面の「共有」タブで「アルゴリズム取引を許可」にチェックを入れます。本番口座では「インプット」タブにライセンスキーを入力します (デモ口座では空欄のまま)</li>
+</ol>
+<p>詳しい手順はマニュアルの「2. インストールと初期設定」にあります。</p>
+
+<h2 id="requirements">動作環境</h2>
+<table class="spec">
+  <tr><th>プラットフォーム</th><td>MetaTrader 5 (Windows 版)</td></tr>
+  <tr><th>対象銘柄</th><td>FX 通貨ペア専用</td></tr>
+  <tr><th>対応口座</th><td>ヘッジ口座 (両建てができる口座) で動作確認しています。ネッティング口座では動作確認していません</td></tr>
+  <tr><th>ライセンス認証</th><td>本番口座ではライセンスキーが必要です。デモ口座では不要です。認証は EA の中で完結し、DLL とインターネット接続は使用しません</td></tr>
+  <tr><th>インジケーター</th><td>MT5 に標準で付属する ZigZag を使用します (追加のインストールは不要)</td></tr>
+</table>
+<div class="caution">
+  <strong>本製品は FX 通貨ペア専用です。</strong> 貴金属・株価指数・暗号資産などの銘柄では動作確認をしておらず、ロット数が意図と異なる値になる、注文が拒否される、といったことが起こりえます。FX 以外の銘柄では使用しないでください。
+</div>
+
+<h2 id="price">価格とライセンス</h2>
+<p><span class="status">販売準備中</span> 本番口座用ライセンスの販売は 2027 年 1 月上旬に開始する予定です。開始後、このページに購入手続きへのリンクを掲載します。</p>
+<table>
+  <tr><th>商品</th><th>価格 (税込)</th><th>対象</th></tr>
+  <tr><td>MetaAdapter 5 ライセンス</td><td>19,800 円</td><td>どなたでも</td></tr>
+  <tr><td>MetaAdapter 5 ライセンス (移行価格)</td><td>9,800 円</td><td>MetaAdapter 4 をお使いの方。2027 年 3 月 31 日まで</td></tr>
+</table>
+<ul>
+  <li>ライセンスキーは MT5 の本番口座の口座番号に対して発行します。1 本のライセンスキーに登録できる口座番号は 2 つまでです</li>
+  <li>買い切りです。月額の料金はありません</li>
+  <li>購入手続きの画面で、使用する本番口座の口座番号を入力していただきます</li>
+  <li>決済の確認後、3 日以内にライセンスキーをメールでお送りします</li>
+  <li>登録した口座を変更する場合は、お問い合わせください</li>
+</ul>
+
+<h2 id="ma4">MetaAdapter 4 をお使いの方へ</h2>
+<h3>MetaAdapter 5 の移行価格</h3>
+<p>MetaAdapter 4 をお使いの方は、MetaAdapter 5 のライセンスを移行価格 9,800 円 (税込) で購入できます。期間は 2027 年 3 月 31 日までです。購入手続きの画面で、MetaAdapter 4 の購入時期またはライセンスキーをご記入ください。</p>
+<p>事前登録フォームにご登録いただいた方には、販売の開始時にメールでご案内します。</p>
+<h3>MetaAdapter 4 最終版 (v076 / Release 7.5)</h3>
+<p>MetaAdapter 4 の最終版を、既存ユーザーの方へ無償で提供しています。ブレークイーブン、複数アラート、リスク・リワード表示 (RR Box) を追加した版です。</p>
+<ul class="dl">
+  <li><a href="https://drive.google.com/drive/folders/1v24vz4JFY0_dUkKGhmBhAMyXdLUa0A0l?usp=sharing">MetaAdapter 4 v076 とマニュアルのダウンロード (Google ドライブ)</a></li>
+</ul>
+<ul>
+  <li>ライセンスキーと <code>MQL4/Libraries</code> 内の DLL は従来のままで動作します。<code>MQL4/Experts</code> の旧バージョンのファイルを <code>v076.ex4</code> に置き換えてください</li>
+  <li>本バージョンが MetaAdapter 4 の最後のアップデートです。MetaAdapter 4 の動作サポートは、MT4 の提供終了までとさせていただきます</li>
+</ul>
+
+<h2 id="contact">お問い合わせ</h2>
+<p>開発者: ロッキー<br>
+メール: <a href="mailto:rocky.kis777@gmail.com">rocky.kis777@gmail.com</a></p>
+
+<h2 id="tokushoho">特定商取引法に基づく表記</h2>
+<table class="spec">
+  <tr><th>販売業者の氏名・住所・電話番号</th><td>請求をいただければ、電子メールで遅滞なく開示します。下記のメールアドレスまでご連絡ください</td></tr>
+  <tr><th>メールアドレス</th><td><a href="mailto:rocky.kis777@gmail.com">rocky.kis777@gmail.com</a></td></tr>
+  <tr><th>販売価格</th><td>「<a href="#price">価格とライセンス</a>」に表示した価格 (税込)</td></tr>
+  <tr><th>商品代金以外の必要料金</th><td>ありません。インターネットの接続料金と通信料金はお客様のご負担となります</td></tr>
+  <tr><th>支払方法</th><td>クレジットカード</td></tr>
+  <tr><th>支払時期</th><td>購入手続きの完了時</td></tr>
+  <tr><th>引渡時期</th><td>決済の確認後、3 日以内にライセンスキーをメールでお送りします。プログラム本体 (ex5) とマニュアルは、このページからいつでもダウンロードできます</td></tr>
+  <tr><th>返品・返金</th><td>
+    ライセンスキーの送付後は、お客様のご都合による返品・返金はお受けできません (発行したライセンスキーを無効にできないためです)。購入の前に、デモ口座で動作をお試しください。<br>
+    ライセンスキーの送付前にお申し出があった場合は、全額を返金します。<br>
+    マニュアルに記載した動作環境で動作しない場合は、修正または返金で個別に対応します。メールでご連絡ください
+  </td></tr>
+  <tr><th>動作環境</th><td>「<a href="#requirements">動作環境</a>」に記載のとおり</td></tr>
+</table>
+
+<footer>
+  MetaAdapter 5 (MT5 版) / お問い合わせ: <a href="mailto:rocky.kis777@gmail.com">rocky.kis777@gmail.com</a>
+</footer>
+
+</body>
+</html>
